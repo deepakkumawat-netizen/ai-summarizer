@@ -5,9 +5,9 @@ of providers and returns the first successful response in an OpenAI-shaped
 object (`resp.choices[0].message.content`). The chain is:
 
   1. Claude Haiku 4.5              (preferred — paid, prompt-cached, fastest)
-  2. Groq llama-3.3-70b-versatile  (free tier — best quality among the 3)
-  3. Groq llama-3.1-8b-instant     (smaller Groq model — separate daily quota)
-  4. Groq gemma2-9b-it             (separate daily quota again)
+  2. Groq openai/gpt-oss-120b  (free tier — best quality among the 3)
+  3. Groq openai/gpt-oss-20b     (smaller Groq model — separate daily quota)
+  4. Groq openai/gpt-oss-20b             (separate daily quota again)
   5. Gemini Flash (latest)         (paid, cheapest — final safety net)
 
 Why this order: Claude first when credits are available (prompt caching
@@ -26,8 +26,8 @@ _GROQ_KEY   = (os.getenv("GROQ_API_KEY")      or "").strip()
 _ANTHRO_KEY = (os.getenv("ANTHROPIC_API_KEY") or "").strip()
 _GEMINI_KEY = (os.getenv("GEMINI_API_KEY")    or "").strip()
 
-GROQ_PRIMARY = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
-GROQ_FALLBACK_MODELS = [GROQ_PRIMARY, "llama-3.1-8b-instant", "gemma2-9b-it"]
+GROQ_PRIMARY = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+GROQ_FALLBACK_MODELS = [GROQ_PRIMARY, "openai/gpt-oss-20b", "openai/gpt-oss-20b"]
 
 CLAUDE_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-haiku-4-5")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")

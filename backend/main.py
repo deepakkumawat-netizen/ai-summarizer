@@ -23,7 +23,7 @@ app.add_middleware(
 )
 
 OPENAI_API_KEY = os.getenv("GROQ_API_KEY", "").strip() or "missing-set-GROQ_API_KEY-in-env"
-OPENAI_MODEL   = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+OPENAI_MODEL   = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 client = OpenAI(api_key=OPENAI_API_KEY, base_url="https://api.groq.com/openai/v1")
 
 # Multi-provider chat helper with Groq → Claude fallback on rate limits.
